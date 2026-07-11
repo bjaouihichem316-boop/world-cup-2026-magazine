@@ -3,622 +3,302 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مجلة كأس العالم 2026 الرقمية</title>
+  <meta name="description" content="مجلة عربية عصرية ومبهرة لكأس العالم 2026 تعرض الأخبار، البوسترات، المدن، واللحظات الخالدة بتجربة زجاجية متحركة." />
+  <title>مجلة كأس العالم 2026 | واجهة عربية عصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900;1000&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'Tajawal', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            night: '#050816',
+            ink: '#071225',
+            neon: '#18d4ff',
+            gold: '#ffd166',
+            coral: '#ff4d6d',
+            pitch: '#23ce6b',
+          },
+          boxShadow: {
+            glow: '0 0 60px rgba(24, 212, 255, 0.26)',
+            gold: '0 24px 80px rgba(255, 209, 102, 0.24)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-18px)' },
+            },
+            shine: {
+              '0%': { transform: 'translateX(120%) rotate(12deg)' },
+              '100%': { transform: 'translateX(-140%) rotate(12deg)' },
+            },
+            pulseRing: {
+              '0%': { boxShadow: '0 0 0 0 rgba(35, 206, 107, 0.42)' },
+              '70%': { boxShadow: '0 0 0 14px rgba(35, 206, 107, 0)' },
+              '100%': { boxShadow: '0 0 0 0 rgba(35, 206, 107, 0)' },
+            },
+          },
+          animation: {
+            float: 'float 7s ease-in-out infinite',
+            shine: 'shine 6s linear infinite',
+            pulseRing: 'pulseRing 2s infinite',
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --midnight: #091226;
-      --navy: #10284d;
-      --blue: #1664ff;
-      --cyan: #18d4ff;
-      --gold: #ffd166;
-      --red: #ff4d6d;
-      --green: #23ce6b;
-      --paper: #f7fbff;
-      --muted: #9db0c9;
-      --card: rgba(255, 255, 255, 0.1);
-      --border: rgba(255, 255, 255, 0.18);
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--paper);
+      font-family: "Cairo", "Tajawal", sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(24, 212, 255, 0.24), transparent 32rem),
-        radial-gradient(circle at 12% 22%, rgba(255, 77, 109, 0.2), transparent 26rem),
-        linear-gradient(135deg, var(--midnight), #07101f 48%, #061a31);
-      line-height: 1.7;
+        radial-gradient(circle at 82% 8%, rgba(24, 212, 255, 0.24), transparent 30rem),
+        radial-gradient(circle at 8% 18%, rgba(255, 77, 109, 0.22), transparent 28rem),
+        radial-gradient(circle at 42% 88%, rgba(255, 209, 102, 0.16), transparent 34rem),
+        linear-gradient(135deg, #050816 0%, #08162c 44%, #051024 100%);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, #000, transparent 74%);
     }
 
-    .page-shell {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
+    .glass {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
 
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
+    .glass-dark {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 12, 28, 0.54);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
       backdrop-filter: blur(18px);
-      background: rgba(9, 18, 38, 0.72);
-      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(18px);
     }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 18px 0;
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 12px 35px rgba(24, 212, 255, 0.28);
-      font-size: 1.45rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      color: #dbe7ff;
-      font-size: 0.98rem;
-    }
-
-    .nav-links a {
-      opacity: 0.85;
-      transition: 0.2s ease;
-    }
-
-    .nav-links a:hover {
+    .reveal.is-visible {
       opacity: 1;
-      color: var(--cyan);
+      transform: translateY(0) scale(1);
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 42px;
-      align-items: center;
-      padding: 78px 0 54px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: #dbe7ff;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 0.92rem;
-    }
-
-    .pulse {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 8px rgba(35, 206, 107, 0.14);
-    }
-
-    h1 {
-      margin: 22px 0 18px;
-      font-size: clamp(2.6rem, 7vw, 5.7rem);
-      line-height: 1.02;
-      letter-spacing: -0.055em;
-    }
-
-    .gradient-text {
-      color: transparent;
-      background: linear-gradient(90deg, var(--gold), var(--cyan), #fff);
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-
-    .hero p {
-      max-width: 650px;
-      color: #c7d6ee;
-      font-size: 1.14rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 22px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      font-weight: 800;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-3px);
-    }
-
-    .button.primary {
-      border: 0;
-      color: #061225;
-      background: linear-gradient(135deg, var(--gold), #fff1a8);
-      box-shadow: 0 16px 38px rgba(255, 209, 102, 0.24);
-    }
-
-    .button.secondary {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .hero-card {
-      position: relative;
-      min-height: 520px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 34px;
+    .hero-orb {
       background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04)),
-        radial-gradient(circle at 70% 12%, rgba(255, 209, 102, 0.36), transparent 16rem),
-        linear-gradient(135deg, rgba(22, 100, 255, 0.55), rgba(255, 77, 109, 0.3));
-      box-shadow: var(--shadow);
+        radial-gradient(circle at 52% 20%, #fff8cf 0 7%, transparent 8%),
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.32), transparent 28%),
+        conic-gradient(from 12deg, #18d4ff, #1664ff, #ff4d6d, #ffd166, #23ce6b, #18d4ff);
     }
 
-    .trophy {
-      position: absolute;
-      inset: auto 50% 84px auto;
-      transform: translateX(50%);
-      width: min(58%, 260px);
-      aspect-ratio: 1 / 1.32;
-      border-radius: 50% 50% 26% 26%;
-      background:
-        radial-gradient(circle at 50% 22%, #fff8cf 0 16%, transparent 17%),
-        linear-gradient(135deg, #fff7b2, #d99b1f 52%, #fff0a4);
-      filter: drop-shadow(0 34px 42px rgba(0, 0, 0, 0.36));
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .trophy::before,
-    .trophy::after {
-      content: "";
-      position: absolute;
-      top: 24%;
-      width: 45%;
-      height: 34%;
-      border: 18px solid #f4c655;
-      border-radius: 50%;
+    .tilt-card:hover {
+      transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+      border-color: rgba(24, 212, 255, 0.52);
+      box-shadow: 0 32px 90px rgba(24, 212, 255, 0.16);
     }
 
-    .trophy::before { right: -32%; }
-    .trophy::after { left: -32%; }
-
-    .score-strip {
-      position: absolute;
-      right: 24px;
-      left: 24px;
-      bottom: 24px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .score-item {
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: rgba(5, 14, 30, 0.52);
-    }
-
-    .score-item strong {
-      display: block;
-      color: var(--gold);
-      font-size: 1.55rem;
-    }
-
-    .section {
-      padding: 52px 0;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: clamp(1.9rem, 4vw, 3rem);
-      letter-spacing: -0.04em;
-    }
-
-    .section-heading p {
-      max-width: 520px;
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      gap: 20px;
-    }
-
-    .news-grid {
-      grid-template-columns: 1.2fr repeat(2, 0.9fr);
-    }
-
-    .card {
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      background: var(--card);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.16);
-    }
-
-    .card-content {
-      padding: 24px;
-    }
-
-    .tag {
-      display: inline-flex;
-      margin-bottom: 14px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      color: #071225;
-      background: var(--cyan);
-      font-size: 0.82rem;
-      font-weight: 900;
-    }
-
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 1.35rem;
-      line-height: 1.35;
-    }
-
-    .card p {
-      margin: 0;
-      color: #c4d2e7;
-    }
-
-    .visual {
-      min-height: 220px;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent),
-        linear-gradient(135deg, var(--blue), var(--red));
-    }
-
-    .feature-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-column: span 1;
-    }
-
-    .feature-card .visual {
-      min-height: 100%;
-      background:
-        radial-gradient(circle at 65% 36%, rgba(255, 255, 255, 0.9) 0 8%, transparent 9%),
-        conic-gradient(from 45deg, var(--green), var(--cyan), var(--blue), var(--red), var(--green));
-    }
-
-    .poster-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .poster {
-      position: relative;
-      min-height: 390px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      isolation: isolate;
-    }
-
-    .poster::before {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      z-index: -1;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 20px;
-    }
-
-    .poster:nth-child(1) { background: linear-gradient(145deg, #0d47a1, #18d4ff); }
-    .poster:nth-child(2) { background: linear-gradient(145deg, #731963, #ff4d6d); }
-    .poster:nth-child(3) { background: linear-gradient(145deg, #006b4f, #ffd166); color: #061225; }
-
-    .poster .number {
-      font-size: 5rem;
-      font-weight: 1000;
-      line-height: 1;
-      opacity: 0.22;
-    }
-
-    .poster h3 {
-      font-size: 2rem;
-      margin: 0;
-    }
-
-    .moments-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .moment {
-      min-height: 210px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: end;
-      background:
-        linear-gradient(180deg, transparent, rgba(3, 8, 18, 0.78)),
-        var(--moment-bg, linear-gradient(135deg, var(--navy), var(--blue)));
-    }
-
-    .moment:nth-child(2) { --moment-bg: linear-gradient(135deg, #ff8a00, #ff4d6d); }
-    .moment:nth-child(3) { --moment-bg: linear-gradient(135deg, #00b894, #18d4ff); }
-    .moment:nth-child(4) { --moment-bg: linear-gradient(135deg, #6c5ce7, #10284d); }
-
-    .newsletter {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 22px;
-      align-items: center;
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: linear-gradient(135deg, rgba(24, 212, 255, 0.16), rgba(255, 209, 102, 0.12));
-    }
-
-    .newsletter h2 {
-      margin: 0 0 8px;
-    }
-
-    .newsletter p {
-      margin: 0;
-      color: #c4d2e7;
-    }
-
-    .site-footer {
-      padding: 34px 0 48px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    @media (max-width: 920px) {
-      .hero,
-      .feature-card,
-      .newsletter {
-        grid-template-columns: 1fr;
-      }
-
-      .news-grid,
-      .poster-grid,
-      .moments-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero-card {
-        min-height: 430px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .page-shell {
-        width: min(100% - 22px, 1180px);
-      }
-
-      .nav {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        width: 100%;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-
-      .hero {
-        padding-top: 44px;
-      }
-
-      .hero-actions,
-      .section-heading {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .button {
-        width: 100%;
-      }
-
-      .news-grid,
-      .poster-grid,
-      .moments-grid,
-      .score-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-card {
-        min-height: 560px;
-      }
-
-      h1 {
-        font-size: clamp(2.35rem, 16vw, 4.2rem);
-      }
-    }
+    .poster-bg-1 { background-image: linear-gradient(180deg, rgba(5, 8, 22, 0.05), rgba(5, 8, 22, 0.84)), url("https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=85"); }
+    .poster-bg-2 { background-image: linear-gradient(180deg, rgba(5, 8, 22, 0.08), rgba(5, 8, 22, 0.86)), url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=85"); }
+    .poster-bg-3 { background-image: linear-gradient(180deg, rgba(5, 8, 22, 0.03), rgba(5, 8, 22, 0.82)), url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=85"); }
+    .poster-bg-4 { background-image: linear-gradient(180deg, rgba(5, 8, 22, 0.12), rgba(5, 8, 22, 0.86)), url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=85"); }
   </style>
 </head>
-<body>
-  <header class="site-header">
-    <nav class="page-shell nav" aria-label="التنقل الرئيسي">
-      <a class="brand" href="#top" aria-label="مجلة كأس العالم 2026">
-        <span class="brand-mark" aria-hidden="true">⚽</span>
-        <span>مجلة 2026</span>
+<body class="min-h-screen overflow-x-hidden text-white antialiased">
+  <div class="noise"></div>
+
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-night/55 backdrop-blur-2xl">
+    <nav class="mx-auto flex w-[min(1180px,calc(100%-32px))] items-center justify-between gap-5 py-4" aria-label="التنقل الرئيسي">
+      <a href="#top" class="group flex items-center gap-3" aria-label="مجلة كأس العالم 2026">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-neon to-blue-600 text-2xl shadow-glow transition group-hover:rotate-6">⚽</span>
+        <span class="text-lg font-black tracking-tight">مجلة 2026</span>
       </a>
-      <div class="nav-links">
-        <a href="#news">الأخبار</a>
-        <a href="#posters">البوسترات</a>
-        <a href="#moments">أجمل اللحظات</a>
-        <a href="#subscribe">النشرة</a>
+      <div class="hidden items-center gap-7 text-sm font-bold text-slate-200 md:flex">
+        <a class="transition hover:text-neon" href="#news">الأخبار</a>
+        <a class="transition hover:text-neon" href="#posters">البوسترات</a>
+        <a class="transition hover:text-neon" href="#moments">اللحظات</a>
+        <a class="transition hover:text-neon" href="#cities">المدن</a>
       </div>
+      <a href="#subscribe" class="rounded-full border border-white/15 bg-white/10 px-5 py-2.5 text-sm font-extrabold shadow-glow transition hover:-translate-y-0.5 hover:bg-white/20">اشترك الآن</a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="page-shell hero">
-      <div>
-        <span class="eyebrow"><span class="pulse"></span> تغطية رقمية متجددة لكأس العالم 2026</span>
-        <h1>كل نبضة من البطولة في <span class="gradient-text">مجلة واحدة</span></h1>
-        <p>
-          واجهة عربية عصرية تجمع آخر الأخبار، التصاميم الرسمية المتخيلة، ولقطات لا تُنسى من رحلة المنتخبات والجماهير نحو أكبر نسخة في تاريخ كأس العالم.
+  <main id="top" class="relative z-10">
+    <section class="mx-auto grid min-h-screen w-[min(1180px,calc(100%-32px))] items-center gap-12 pb-20 pt-32 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="reveal">
+        <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-slate-100 backdrop-blur-xl">
+          <span class="h-2.5 w-2.5 rounded-full bg-pitch animate-pulseRing"></span>
+          عدد تفاعلي خاص بكأس العالم 2026
+        </div>
+        <h1 class="max-w-4xl text-5xl font-black leading-[1.04] tracking-[-0.06em] text-white sm:text-6xl lg:text-8xl">
+          كل قصة من المونديال في واجهة <span class="bg-gradient-to-l from-gold via-neon to-white bg-clip-text text-transparent">زجاجية مبهرة</span>
+        </h1>
+        <p class="mt-7 max-w-2xl text-lg leading-9 text-slate-300">
+          مجلة عربية حديثة ترصد افتتاح أزتيكا، أحلام المنتخبات العربية، أجمل البوسترات، ولحظات الجماهير في تجربة بصرية مصممة بروح 2026.
         </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#news">استكشف العدد الجديد</a>
-          <a class="button secondary" href="#posters">شاهد البوسترات</a>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href="#news" class="rounded-2xl bg-gradient-to-l from-gold to-yellow-100 px-7 py-4 font-black text-ink shadow-gold transition hover:-translate-y-1">ابدأ التصفح</a>
+          <a href="#posters" class="rounded-2xl border border-white/15 bg-white/10 px-7 py-4 font-black text-white backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/20">شاهد المعرض</a>
         </div>
       </div>
-      <aside class="hero-card" aria-label="بطاقة البطولة">
-        <div class="trophy" aria-hidden="true"></div>
-        <div class="score-strip">
-          <div class="score-item"><strong>48</strong><span>منتخباً</span></div>
-          <div class="score-item"><strong>16</strong><span>مدينة مستضيفة</span></div>
-          <div class="score-item"><strong>104</strong><span>مباريات</span></div>
+
+      <aside class="reveal glass relative min-h-[560px] overflow-hidden rounded-[2.4rem] p-6" style="transition-delay: 120ms" aria-label="بطاقة مونديال 2026">
+        <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-neon/25 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-coral/25 blur-3xl"></div>
+        <div class="hero-orb animate-float absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full shadow-glow"></div>
+        <div class="absolute inset-x-6 bottom-6 grid gap-4 sm:grid-cols-3">
+          <div class="glass-dark rounded-3xl p-5"><strong class="block text-4xl font-black text-gold">48</strong><span class="text-sm text-slate-300">منتخباً</span></div>
+          <div class="glass-dark rounded-3xl p-5"><strong class="block text-4xl font-black text-neon">16</strong><span class="text-sm text-slate-300">مدينة مستضيفة</span></div>
+          <div class="glass-dark rounded-3xl p-5"><strong class="block text-4xl font-black text-pitch">104</strong><span class="text-sm text-slate-300">مباريات</span></div>
         </div>
+        <div class="absolute right-8 top-8 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black text-white backdrop-blur-xl">CAN • MEX • USA</div>
       </aside>
     </section>
 
-    <section id="news" class="page-shell section">
-      <div class="section-heading">
+    <section id="news" class="mx-auto w-[min(1180px,calc(100%-32px))] py-16">
+      <div class="reveal mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
-          <span class="eyebrow">أحدث الأخبار</span>
-          <h2>العناوين التي تصنع المشهد</h2>
+          <span class="rounded-full border border-neon/30 bg-neon/10 px-4 py-2 text-sm font-black text-neon">غرفة الأخبار</span>
+          <h2 class="mt-5 text-4xl font-black tracking-[-0.04em] md:text-6xl">عناوين تشعل الحماس</h2>
         </div>
-        <p>ملخصات سريعة مصممة بأسلوب المجلات لتقديم أبرز القصص قبل وأثناء البطولة.</p>
+        <p class="max-w-xl text-slate-300">توزيع تحريري بأسلوب المجلات الرقمية: قصة غلاف واسعة، بطاقات سريعة، وروابط صور تمنح كل خبر بُعداً بصرياً فورياً.</p>
       </div>
-      <div class="grid news-grid">
-        <article class="card feature-card">
-          <div class="visual" aria-hidden="true"></div>
-          <div class="card-content">
-            <span class="tag">قصة الغلاف</span>
-            <h3>جيل جديد يحلم بكتابة تاريخ عالمي</h3>
-            <p>نظرة على المواهب الصاعدة التي ينتظرها الجمهور، وكيف يمكن لتفاصيل صغيرة أن تغيّر مسار بطولة كاملة.</p>
-          </div>
+
+      <div class="grid gap-5 lg:grid-cols-3">
+        <article class="reveal tilt-card glass overflow-hidden rounded-[2rem] lg:col-span-2">
+          <a href="https://commons.wikimedia.org/wiki/File:Estadio_Azteca_2023.jpg" target="_blank" rel="noopener" class="group grid min-h-[430px] content-end bg-[linear-gradient(180deg,rgba(5,8,22,0.02),rgba(5,8,22,0.88)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Estadio_Azteca_2023.jpg/1280px-Estadio_Azteca_2023.jpg')] bg-cover bg-center p-7">
+            <span class="mb-4 w-fit rounded-full bg-gold px-4 py-2 text-sm font-black text-ink">قصة الغلاف</span>
+            <h3 class="max-w-2xl text-3xl font-black leading-tight md:text-5xl">ليلة أزتيكا: افتتاح أسطوري يوقظ ذاكرة المونديال</h3>
+            <p class="mt-4 max-w-2xl text-slate-200">أضواء مكسيكو سيتي، مدرجات تاريخية، ومشهد افتتاحي يربط أمجاد 1970 و1986 بأكبر نسخة في تاريخ البطولة.</p>
+            <span class="mt-6 w-fit rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-black backdrop-blur-xl transition group-hover:bg-white/20">افتح الصورة ↗</span>
+          </a>
         </article>
-        <article class="card">
-          <div class="visual" aria-hidden="true"></div>
-          <div class="card-content">
-            <span class="tag">المدن</span>
-            <h3>دليل سريع لأجواء الملاعب والمدن المضيفة</h3>
-            <p>من الساحات العامة إلى الليالي الكروية، كل مدينة تقدم إيقاعاً مختلفاً للمشجعين.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="visual" aria-hidden="true"></div>
-          <div class="card-content">
-            <span class="tag">تحليل</span>
-            <h3>كيف تُدار المباريات الكبيرة تكتيكياً؟</h3>
-            <p>قراءة مبسطة في الضغط العالي، التحولات السريعة، وأدوار النجوم في اللحظات الحاسمة.</p>
-          </div>
-        </article>
+
+        <div class="grid gap-5">
+          <article class="reveal tilt-card glass rounded-[2rem] p-6" style="transition-delay: 80ms">
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-black text-ink">المنتخبات العربية</span>
+            <h3 class="mt-5 text-2xl font-black">أسود الأطلس ونسور العرب تحت الأضواء</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-300">ملفات حماسية عن المنتخبات العربية، نجومها، وجماهيرها التي تحول كل مباراة إلى كرنفال.</p>
+          </article>
+          <article class="reveal tilt-card glass rounded-[2rem] p-6" style="transition-delay: 160ms">
+            <span class="rounded-full bg-neon px-3 py-1 text-xs font-black text-ink">تكتيك</span>
+            <h3 class="mt-5 text-2xl font-black">معارك الضغط العالي تبدأ من الحارس</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-300">قراءة مبسطة في بناء اللعب، الأظهرة الطائرة، والانتقال من الدفاع إلى هدف خاطف.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="posters" class="page-shell section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">بوسترات البطولة</span>
-          <h2>تصاميم نابضة بالألوان</h2>
-        </div>
-        <p>مجموعة بطاقات بصرية يمكن استخدامها كنواة لمعرض صور أو مواد تحريرية مستقبلية.</p>
+    <section id="posters" class="mx-auto w-[min(1180px,calc(100%-32px))] py-16">
+      <div class="reveal mb-10 text-center">
+        <span class="rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-sm font-black text-gold">بوسترات حماسية</span>
+        <h2 class="mx-auto mt-5 max-w-3xl text-4xl font-black tracking-[-0.04em] md:text-6xl">معرض بصري يصلح للغلاف والمنشورات</h2>
       </div>
-      <div class="grid poster-grid">
-        <article class="card poster">
-          <span class="number">01</span>
-          <div>
-            <h3>نبض المدرجات</h3>
-            <p>أعلام، هتافات، وموجات بشرية ترسم ذاكرة البطولة.</p>
-          </div>
-        </article>
-        <article class="card poster">
-          <span class="number">02</span>
-          <div>
-            <h3>طريق النهائي</h3>
-            <p>رحلة درامية من صافرة البداية حتى ليلة التتويج.</p>
-          </div>
-        </article>
-        <article class="card poster">
-          <span class="number">03</span>
-          <div>
-            <h3>كرة واحدة</h3>
-            <p>رمز يوحد القارات واللغات حول شغف مشترك.</p>
-          </div>
-        </article>
+
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <a class="reveal tilt-card poster-bg-1 min-h-[430px] rounded-[2rem] bg-cover bg-center p-6 glass" href="https://unsplash.com/s/photos/football-crowd" target="_blank" rel="noopener">
+          <span class="text-6xl font-black text-white/25">01</span>
+          <div class="mt-48"><h3 class="text-3xl font-black">نبض المدرجات</h3><p class="mt-3 text-sm text-slate-200">أعلام وهتافات لا تهدأ.</p></div>
+        </a>
+        <a class="reveal tilt-card poster-bg-2 min-h-[430px] rounded-[2rem] bg-cover bg-center p-6 glass" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener" style="transition-delay: 80ms">
+          <span class="text-6xl font-black text-white/25">02</span>
+          <div class="mt-48"><h3 class="text-3xl font-black">طريق النهائي</h3><p class="mt-3 text-sm text-slate-200">رحلة من الحلم إلى الذهب.</p></div>
+        </a>
+        <a class="reveal tilt-card poster-bg-3 min-h-[430px] rounded-[2rem] bg-cover bg-center p-6 glass" href="https://unsplash.com/s/photos/soccer-ball" target="_blank" rel="noopener" style="transition-delay: 160ms">
+          <span class="text-6xl font-black text-white/25">03</span>
+          <div class="mt-48"><h3 class="text-3xl font-black">كرة واحدة</h3><p class="mt-3 text-sm text-slate-200">لغة مشتركة للقارات.</p></div>
+        </a>
+        <a class="reveal tilt-card poster-bg-4 min-h-[430px] rounded-[2rem] bg-cover bg-center p-6 glass" href="https://unsplash.com/s/photos/world-cup-fans" target="_blank" rel="noopener" style="transition-delay: 240ms">
+          <span class="text-6xl font-black text-white/25">04</span>
+          <div class="mt-48"><h3 class="text-3xl font-black">جماهير العالم</h3><p class="mt-3 text-sm text-slate-200">مدينة واحدة بألف لون.</p></div>
+        </a>
       </div>
     </section>
 
-    <section id="moments" class="page-shell section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">أجمل اللحظات</span>
-          <h2>لقطات تستحق الحفظ</h2>
+    <section id="moments" class="mx-auto w-[min(1180px,calc(100%-32px))] py-16">
+      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+        <div class="reveal">
+          <span class="rounded-full border border-coral/40 bg-coral/10 px-4 py-2 text-sm font-black text-coral">أجمل اللحظات</span>
+          <h2 class="mt-5 text-4xl font-black tracking-[-0.04em] md:text-6xl">لحظات قصيرة تصنع أساطير طويلة</h2>
+          <p class="mt-5 text-slate-300">شرائط زجاجية متحركة تلخص المشاهد التي ينتظرها الجمهور: هدف قاتل، تصدٍ خارق، قائد ينهض بفريقه، ومدرجات ترسم لوحة عالمية.</p>
         </div>
-        <p>مساحات مصغرة للحكايات الإنسانية والرياضية التي تمنح البطولة روحها.</p>
-      </div>
-      <div class="grid moments-grid">
-        <article class="card moment"><h3>هدف في الدقيقة 90</h3><p>انفجار فرح يغيّر كل شيء.</p></article>
-        <article class="card moment"><h3>قائد يرفع المعنويات</h3><p>كلمة واحدة تصنع عودة كاملة.</p></article>
-        <article class="card moment"><h3>مدرجات بلا حدود</h3><p>جماهير من العالم في لوحة واحدة.</p></article>
-        <article class="card moment"><h3>حارس يتحدى المستحيل</h3><p>تصدي يبقى في الذاكرة.</p></article>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="reveal glass-dark rounded-[2rem] p-6"><span class="text-3xl">⚡</span><h3 class="mt-4 text-2xl font-black">هدف الدقيقة 90</h3><p class="mt-2 text-sm text-slate-300">انفجار فرح يغير شكل المجموعة.</p></article>
+          <article class="reveal glass-dark rounded-[2rem] p-6" style="transition-delay: 80ms"><span class="text-3xl">🧤</span><h3 class="mt-4 text-2xl font-black">تصدي مستحيل</h3><p class="mt-2 text-sm text-slate-300">حارس يحول الهزيمة إلى أسطورة.</p></article>
+          <article class="reveal glass-dark rounded-[2rem] p-6" style="transition-delay: 160ms"><span class="text-3xl">🔥</span><h3 class="mt-4 text-2xl font-black">عودة تاريخية</h3><p class="mt-2 text-sm text-slate-300">كلمة بين الشوطين تقلب كل شيء.</p></article>
+          <article class="reveal glass-dark rounded-[2rem] p-6" style="transition-delay: 240ms"><span class="text-3xl">🌍</span><h3 class="mt-4 text-2xl font-black">مدرجات بلا حدود</h3><p class="mt-2 text-sm text-slate-300">أغانٍ وألوان من كل القارات.</p></article>
+        </div>
       </div>
     </section>
 
-    <section id="subscribe" class="page-shell section">
-      <div class="newsletter">
-        <div>
-          <h2>اشترك في النشرة الرقمية</h2>
-          <p>احصل على ملخص أسبوعي لأبرز القصص والبوسترات واللحظات المختارة من فريق التحرير.</p>
+    <section id="cities" class="mx-auto w-[min(1180px,calc(100%-32px))] py-16">
+      <div class="reveal glass relative overflow-hidden rounded-[2.4rem] p-8 md:p-12">
+        <div class="absolute -left-16 top-0 h-48 w-48 rounded-full bg-gold/20 blur-3xl"></div>
+        <div class="absolute -right-16 bottom-0 h-48 w-48 rounded-full bg-neon/20 blur-3xl"></div>
+        <div class="relative grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <div>
+            <span class="rounded-full bg-white px-4 py-2 text-sm font-black text-ink">خريطة المشجع</span>
+            <h2 class="mt-5 text-4xl font-black tracking-[-0.04em] md:text-5xl">16 مدينة، إيقاعات مختلفة، وذاكرة واحدة</h2>
+            <p class="mt-5 text-slate-300">من مكسيكو سيتي إلى نيويورك، ومن تورونتو إلى لوس أنجلوس، كل محطة تتحول إلى صفحة خاصة داخل المجلة.</p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="rounded-3xl border border-white/10 bg-white/10 p-5"><strong class="block text-2xl font-black text-gold">المكسيك</strong><span class="text-sm text-slate-300">افتتاح بنكهة التاريخ</span></div>
+            <div class="rounded-3xl border border-white/10 bg-white/10 p-5"><strong class="block text-2xl font-black text-neon">كندا</strong><span class="text-sm text-slate-300">أجواء شمالية نابضة</span></div>
+            <div class="rounded-3xl border border-white/10 bg-white/10 p-5"><strong class="block text-2xl font-black text-pitch">أمريكا</strong><span class="text-sm text-slate-300">مدن ضخمة وساحات ملتهبة</span></div>
+          </div>
         </div>
-        <a class="button primary" href="mailto:hello@example.com">راسل فريق المجلة</a>
+      </div>
+    </section>
+
+    <section id="subscribe" class="mx-auto w-[min(1180px,calc(100%-32px))] py-16">
+      <div class="reveal overflow-hidden rounded-[2.4rem] border border-white/15 bg-gradient-to-l from-neon/20 via-white/10 to-gold/20 p-8 text-center shadow-glow backdrop-blur-2xl md:p-12">
+        <h2 class="text-4xl font-black tracking-[-0.04em] md:text-5xl">هل تريد نسخة أسبوعية من المجلة؟</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-300">ملخصات، بوسترات، وروابط أجمل الصور تصل إلى فريقك التحريري لتبقى الصفحة متجددة طوال البطولة.</p>
+        <a href="mailto:hello@example.com" class="mt-8 inline-flex rounded-2xl bg-white px-8 py-4 font-black text-ink transition hover:-translate-y-1 hover:bg-gold">راسل فريق المجلة</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer page-shell">
-    <p>© 2026 مجلة كأس العالم الرقمية — تجربة تحريرية تجريبية بتصميم متجاوب.</p>
+  <footer class="relative z-10 mx-auto w-[min(1180px,calc(100%-32px))] border-t border-white/10 py-10 text-center text-sm text-slate-400">
+    <p>© 2026 مجلة كأس العالم الرقمية — واجهة عربية تجريبية بتقنيات Tailwind CSS وGlassmorphism.</p>
   </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -70px 0px' });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+  </script>
 </body>
 </html>
