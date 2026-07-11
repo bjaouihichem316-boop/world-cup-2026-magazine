@@ -318,6 +318,39 @@
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent),
         linear-gradient(135deg, var(--blue), var(--red));
+      background-position: center;
+      background-size: cover;
+    }
+
+    .image-link {
+      position: relative;
+      display: block;
+      min-height: 100%;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .image-link::after {
+      content: "افتح الصورة ↗";
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      background: rgba(3, 8, 18, 0.58);
+      font-size: 0.82rem;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.22s ease;
+    }
+
+    .card:hover .image-link::after,
+    .poster:hover .poster-link,
+    .moment:hover .moment-link {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .feature-card {
@@ -328,9 +361,24 @@
 
     .feature-card .visual {
       min-height: 100%;
-      background:
-        radial-gradient(circle at 65% 36%, rgba(255, 255, 255, 0.9) 0 8%, transparent 9%),
-        conic-gradient(from 45deg, var(--green), var(--cyan), var(--blue), var(--red), var(--green));
+    }
+
+    .azteca-visual {
+      background-image:
+        linear-gradient(180deg, rgba(6, 18, 37, 0.06), rgba(6, 18, 37, 0.58)),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Estadio_Azteca_2023.jpg/1280px-Estadio_Azteca_2023.jpg");
+    }
+
+    .arab-visual {
+      background-image:
+        linear-gradient(180deg, rgba(6, 18, 37, 0.08), rgba(6, 18, 37, 0.68)),
+        url("https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=1200&q=80");
+    }
+
+    .tactics-visual {
+      background-image:
+        linear-gradient(180deg, rgba(6, 18, 37, 0.1), rgba(6, 18, 37, 0.62)),
+        url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80");
     }
 
     .poster-grid {
@@ -356,9 +404,23 @@
       border-radius: 20px;
     }
 
-    .poster:nth-child(1) { background: linear-gradient(145deg, #0d47a1, #18d4ff); }
-    .poster:nth-child(2) { background: linear-gradient(145deg, #731963, #ff4d6d); }
-    .poster:nth-child(3) { background: linear-gradient(145deg, #006b4f, #ffd166); color: #061225; }
+    .poster:nth-child(1) { background: linear-gradient(145deg, rgba(13, 71, 161, 0.86), rgba(24, 212, 255, 0.62)), url("https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80") center/cover; }
+    .poster:nth-child(2) { background: linear-gradient(145deg, rgba(115, 25, 99, 0.88), rgba(255, 77, 109, 0.68)), url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80") center/cover; }
+    .poster:nth-child(3) { background: linear-gradient(145deg, rgba(0, 107, 79, 0.84), rgba(255, 209, 102, 0.72)), url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=80") center/cover; color: #fff; }
+
+    .poster-link,
+    .moment-link {
+      width: fit-content;
+      margin-top: 14px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 999px;
+      background: rgba(3, 8, 18, 0.48);
+      font-size: 0.82rem;
+      font-weight: 900;
+      opacity: 0.76;
+      transition: 0.22s ease;
+    }
 
     .poster .number {
       font-size: 5rem;
@@ -387,9 +449,10 @@
         var(--moment-bg, linear-gradient(135deg, var(--navy), var(--blue)));
     }
 
-    .moment:nth-child(2) { --moment-bg: linear-gradient(135deg, #ff8a00, #ff4d6d); }
-    .moment:nth-child(3) { --moment-bg: linear-gradient(135deg, #00b894, #18d4ff); }
-    .moment:nth-child(4) { --moment-bg: linear-gradient(135deg, #6c5ce7, #10284d); }
+    .moment:nth-child(1) { --moment-bg: url("https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80") center/cover; }
+    .moment:nth-child(2) { --moment-bg: url("https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80") center/cover; }
+    .moment:nth-child(3) { --moment-bg: url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80") center/cover; }
+    .moment:nth-child(4) { --moment-bg: url("https://images.unsplash.com/photo-1510051640316-cee39563ddab?auto=format&fit=crop&w=900&q=80") center/cover; }
 
     .newsletter {
       display: grid;
@@ -504,7 +567,7 @@
         <span class="eyebrow"><span class="pulse"></span> تغطية رقمية متجددة لكأس العالم 2026</span>
         <h1>كل نبضة من البطولة في <span class="gradient-text">مجلة واحدة</span></h1>
         <p>
-          واجهة عربية عصرية تجمع آخر الأخبار، التصاميم الرسمية المتخيلة، ولقطات لا تُنسى من رحلة المنتخبات والجماهير نحو أكبر نسخة في تاريخ كأس العالم.
+          واجهة عربية عصرية تجمع قصص الافتتاح في أزتيكا، وهتافات الجماهير، وتألق المنتخبات العربية، مع بوسترات وروابط صور ملهمة تضعك في قلب أكبر نسخة في تاريخ كأس العالم.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#news">استكشف العدد الجديد</a>
@@ -531,27 +594,27 @@
       </div>
       <div class="grid news-grid">
         <article class="card feature-card">
-          <div class="visual" aria-hidden="true"></div>
+          <a class="visual image-link azteca-visual" href="https://commons.wikimedia.org/wiki/File:Estadio_Azteca_2023.jpg" target="_blank" rel="noopener" aria-label="صورة ملعب أزتيكا"></a>
           <div class="card-content">
             <span class="tag">قصة الغلاف</span>
-            <h3>جيل جديد يحلم بكتابة تاريخ عالمي</h3>
-            <p>نظرة على المواهب الصاعدة التي ينتظرها الجمهور، وكيف يمكن لتفاصيل صغيرة أن تغيّر مسار بطولة كاملة.</p>
+            <h3>حفل افتتاح أسطوري في ملعب أزتيكا يشعل الحلم</h3>
+            <p>من مكسيكو سيتي تنطلق الحكاية: أضواء، موسيقى، وملعب تاريخي يستقبل العالم في ليلة تجمع ذاكرة 1970 و1986 بطموح نسخة 2026.</p>
           </div>
         </article>
         <article class="card">
-          <div class="visual" aria-hidden="true"></div>
+          <a class="visual image-link arab-visual" href="https://unsplash.com/s/photos/football-fans" target="_blank" rel="noopener" aria-label="صور جماهير كرة القدم"></a>
           <div class="card-content">
-            <span class="tag">المدن</span>
-            <h3>دليل سريع لأجواء الملاعب والمدن المضيفة</h3>
-            <p>من الساحات العامة إلى الليالي الكروية، كل مدينة تقدم إيقاعاً مختلفاً للمشجعين.</p>
+            <span class="tag">المنتخبات العربية</span>
+            <h3>أسود الأطلس ونسور العرب: حضور يهز المدرجات</h3>
+            <p>ملفات خاصة عن نجوم المغرب والسعودية وتونس وقطر ومصر والأردن، وكيف يمكن للصوت العربي أن يتحول إلى قصة البطولة.</p>
           </div>
         </article>
         <article class="card">
-          <div class="visual" aria-hidden="true"></div>
+          <a class="visual image-link tactics-visual" href="https://unsplash.com/s/photos/soccer-stadium" target="_blank" rel="noopener" aria-label="صور ملاعب كرة القدم"></a>
           <div class="card-content">
-            <span class="tag">تحليل</span>
-            <h3>كيف تُدار المباريات الكبيرة تكتيكياً؟</h3>
-            <p>قراءة مبسطة في الضغط العالي، التحولات السريعة، وأدوار النجوم في اللحظات الحاسمة.</p>
+            <span class="tag">تحليل سريع</span>
+            <h3>معارك الضغط العالي: من يملك نصف الملعب؟</h3>
+            <p>قراءة مبسطة في التحولات السريعة، الأظهرة الطائرة، وحارس يبدأ الهجمة قبل أن يلمس المهاجم الكرة.</p>
           </div>
         </article>
       </div>
@@ -570,21 +633,21 @@
           <span class="number">01</span>
           <div>
             <h3>نبض المدرجات</h3>
-            <p>أعلام، هتافات، وموجات بشرية ترسم ذاكرة البطولة.</p>
+            <p>أعلام، هتافات، وموجات بشرية ترسم ذاكرة البطولة.</p><a class="poster-link" href="https://unsplash.com/s/photos/football-crowd" target="_blank" rel="noopener">معرض الجماهير</a>
           </div>
         </article>
         <article class="card poster">
           <span class="number">02</span>
           <div>
             <h3>طريق النهائي</h3>
-            <p>رحلة درامية من صافرة البداية حتى ليلة التتويج.</p>
+            <p>رحلة درامية من صافرة البداية حتى ليلة التتويج.</p><a class="poster-link" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener">مركز البطولة</a>
           </div>
         </article>
         <article class="card poster">
           <span class="number">03</span>
           <div>
             <h3>كرة واحدة</h3>
-            <p>رمز يوحد القارات واللغات حول شغف مشترك.</p>
+            <p>رمز يوحد القارات واللغات حول شغف مشترك.</p><a class="poster-link" href="https://unsplash.com/s/photos/soccer-ball" target="_blank" rel="noopener">صور الكرة</a>
           </div>
         </article>
       </div>
@@ -599,10 +662,10 @@
         <p>مساحات مصغرة للحكايات الإنسانية والرياضية التي تمنح البطولة روحها.</p>
       </div>
       <div class="grid moments-grid">
-        <article class="card moment"><h3>هدف في الدقيقة 90</h3><p>انفجار فرح يغيّر كل شيء.</p></article>
-        <article class="card moment"><h3>قائد يرفع المعنويات</h3><p>كلمة واحدة تصنع عودة كاملة.</p></article>
-        <article class="card moment"><h3>مدرجات بلا حدود</h3><p>جماهير من العالم في لوحة واحدة.</p></article>
-        <article class="card moment"><h3>حارس يتحدى المستحيل</h3><p>تصدي يبقى في الذاكرة.</p></article>
+        <article class="card moment"><h3>هدف في الدقيقة 90</h3><p>انفجار فرح يغيّر كل شيء.</p><a class="moment-link" href="https://unsplash.com/s/photos/football-goal" target="_blank" rel="noopener">لقطات الأهداف</a></article>
+        <article class="card moment"><h3>قائد يرفع المعنويات</h3><p>كلمة واحدة تصنع عودة كاملة.</p><a class="moment-link" href="https://unsplash.com/s/photos/soccer-player" target="_blank" rel="noopener">صور اللاعبين</a></article>
+        <article class="card moment"><h3>مدرجات بلا حدود</h3><p>جماهير من العالم في لوحة واحدة.</p><a class="moment-link" href="https://unsplash.com/s/photos/world-cup-fans" target="_blank" rel="noopener">روح المدرجات</a></article>
+        <article class="card moment"><h3>حارس يتحدى المستحيل</h3><p>تصدي يبقى في الذاكرة.</p><a class="moment-link" href="https://unsplash.com/s/photos/goalkeeper" target="_blank" rel="noopener">تصديات خالدة</a></article>
       </div>
     </section>
 
